@@ -8,7 +8,7 @@ assertLocalE2EDatabase();
 
 const isProdE2E = process.env.E2E_ENV === "production";
 const e2eBaseUrl = "http://127.0.0.1:3000";
-const nextStartCommand = "pnpm exec next start -H 127.0.0.1 -p 3000";
+const nextStartCommand = "node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000";
 
 const e2eEnvDefaults = {
   OPS_ENABLED: "1",
