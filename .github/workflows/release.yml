@@ -72,18 +72,18 @@ jobs:
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           trap 'git remote set-url origin "https://github.com/${GITHUB_REPOSITORY}.git"' EXIT
 
-          VERSION="$(node -p "require('./package.json').version")"
+          VERSION="$(git show "${GITHUB_SHA}:package.json" | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")"
           TAG="v${VERSION}"
 
           if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" > /dev/null 2>&1; then
             echo "${TAG} already exists; skipping tag creation."
           else
-            git tag "${TAG}"
+            git tag "${TAG}" "${GITHUB_SHA}"
             git push origin "${TAG}"
           fi
 
           if gh release view "${TAG}" > /dev/null 2>&1; then
             echo "GitHub release ${TAG} already exists; skipping release creation."
           else
-            gh release create "${TAG}" --title "DentPro ${TAG}" --generate-notes
+            gh release create "${TAG}" --target "${GITHUB_SHA}" --title "DentPro ${TAG}" --generate-notes
           fi

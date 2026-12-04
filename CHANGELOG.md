@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.4
+
+### Patch Changes
+
+- Actualiza minimatch a 11.0.10 para corregir la alerta de su caché compartida.
+- El workflow de releases toma la versión y el destino de la etiqueta del commit publicado.
+- 6266fe2: Actualiza cross-spawn a 7.1.1 en todas las dependencias transitivas para corregir las alertas de inyección de comandos en Windows.
+- 017152b: Sentry se activa con el DSN que inyecta la integración de Vercel (`NEXT_PUBLIC_SENTRY_DSN`) cuando no hay `SENTRY_DSN` (DOG-69). Así producción reporta errores sin copiar a mano una clave que la integración rota.
+- 9785133: La prueba controlada de Sentry pasa a `/api/monitoring` (DOG-71). Antes vivía en una carpeta privada del App Router y nunca se publicaba.
+
 ## 2.0.3
 
 ### Patch Changes
