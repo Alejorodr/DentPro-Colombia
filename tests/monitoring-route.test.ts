@@ -1,8 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { captureException } = vi.hoisted(() => ({ captureException: vi.fn() }));
+const { captureException, flush } = vi.hoisted(() => ({
+  captureException: vi.fn(),
+  flush: vi.fn().mockResolvedValue(true),
+}));
 
-vi.mock("@sentry/nextjs", () => ({ captureException }));
+vi.mock("@sentry/nextjs", () => ({ captureException, flush }));
 
 import { GET } from "@/app/api/monitoring/route";
 
@@ -32,5 +35,6 @@ describe("monitoring test route", () => {
 
     expect(response.status).toBe(500);
     expect(captureException).toHaveBeenCalledOnce();
+    expect(flush).toHaveBeenCalledWith(2000);
   });
 });
