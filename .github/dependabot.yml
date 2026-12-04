@@ -1,10 +1,11 @@
 version: 2
 # Flujo de releases: develop acumula el trabajo y main solo recibe releases versionados.
-# Dependabot corre una vez al mes con todo agrupado (un PR por ecosistema); esos PRs se
-# unifican en el siguiente release. Las alertas de seguridad llegan aparte, sin esperar.
+# Dependabot corre mensualmente contra develop. Minor/patch y Actions van agrupados;
+# las majors se revisan individualmente. Seguridad se atiende en la rama por defecto.
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
+    target-branch: "develop"
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 2
@@ -17,6 +18,7 @@ updates:
 
   - package-ecosystem: "npm"
     directory: "/"
+    target-branch: "develop"
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 3
@@ -27,6 +29,10 @@ updates:
         update-types:
           - "minor"
           - "patch"
-      major:
-        update-types:
-          - "major"
+    ignore:
+      # El runtime del proyecto es Node 24.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint todavía rechaza TypeScript 7 (#408).
+      - dependency-name: "typescript"
+        versions: [">=7 <8"]
