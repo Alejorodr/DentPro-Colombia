@@ -18,6 +18,7 @@ export async function GET(request: Request) {
   if (searchParams.get("error") === "1") {
     const error = new Error("Monitoring test error");
     Sentry.captureException(error);
+    await Sentry.flush(2000);
     return NextResponse.json({ status: "error" }, { status: 500 });
   }
 
